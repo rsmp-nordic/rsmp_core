@@ -16,7 +16,7 @@ describe 'Identifier paths in messages' do
     'type' => 'Version', 'step' => 'Request',
     'siteId' => [{ 'sId' => 'RN+SI0001' }],
     'RSMP' => [{ 'vers' => '3.3.0' }],
-    'SXLS' => [{ 'name' => 'nordic/tlc', 'version' => '1.0.0', 'prefix' => 'nordic/tlc/' }]
+    'SXLS' => [{ 'name' => 'nordic/tlc', 'version' => '1.0.0', 'scope' => '/nordic/tlc' }]
   ) }
 
   let(:code_messages) { [
@@ -56,9 +56,9 @@ describe 'Identifier paths in messages' do
     end
   end
 
-  it 'accepts lowercase SXL paths and hierarchical prefixes' do
+  it 'accepts lowercase SXL paths and absolute scopes' do
     expect(validate(version)).to be_nil
-    version['SXLS'].first.merge!('name' => 'tlc', 'prefix' => 'TLC_1-a/')
+    version['SXLS'].first.merge!('name' => 'tlc', 'scope' => '/TLC_1-a')
     expect(validate(version)).to be_nil
   end
 
@@ -74,9 +74,9 @@ describe 'Identifier paths in messages' do
     end
   end
 
-  it 'requires exactly one trailing slash and nonempty prefix segments' do
-    ['', '/', '/tlc/', 'nordic//tlc/', 'nordic/tlc', 'tlc//', 'tlc+1/', "tlc/\n"].each do |prefix|
-      version['SXLS'].first['prefix'] = prefix
+  it 'rejects malformed scopes' do
+    ['', '/tlc/', '/nordic//tlc', 'nordic/tlc', '/tlc+1', "/tlc\n"].each do |scope|
+      version['SXLS'].first['scope'] = scope
       expect(validate(version)).not.to be_nil
     end
   end
