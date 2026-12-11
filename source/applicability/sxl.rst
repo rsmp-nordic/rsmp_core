@@ -54,7 +54,7 @@ The ``description`` gives a short, human-readable description of the SXL.
 
 Version
 ^^^^^^^
-An SXL has a version, e.g. ``1.3.1``, which must follow Semantic Versioning conventions.
+``meta.version`` identifies the SXL release, e.g. ``1.3.1``, and must follow Semantic Versioning conventions.
 
 Given a version number MAJOR.MINOR.PATCH, you must increment the:
 
@@ -64,17 +64,23 @@ Given a version number MAJOR.MINOR.PATCH, you must increment the:
 
 Preview and build info cannot be used as part of version strings.
 
-SXL versions are used to determine whether a site and the supervisor have compatible versions,
-and when resolving dependencies between SXLs.
-
+``meta.schema_version`` identifies the RSMP Core version that defines the YAML
+format used by the SXL document. ``meta.minimum_core_version`` specifies the
+earliest RSMP Core version that supports the messages and behaviour the SXL
+requires.
 
 .. code-block:: yaml
 
   meta:
     version: 1.3.1
+    schema_version: 3.3.0
+    minimum_core_version: 3.2.2
 
-SXL versions are used to determine which SXLs can be used on the connection.
-How this is done is explained in :ref:`version-negotiation`.
+In this example, SXL release ``1.3.1`` uses the YAML format defined by Core
+``3.3.0`` and can be used on a connection running Core ``3.2.2``.
+
+SXL versions are used to resolve dependencies and determine which SXLs can
+be used on the connection. See :ref:`version-negotiation`.
 
 .. _sxl-scope:
 
@@ -168,49 +174,67 @@ Fully qualified message code IDs follow :ref:`identifier-paths`. For example, th
 ``plan/set`` in :ref:`scope <sxl-scope>` ``nordic/tlc`` has the code ID ``nordic/tlc/plan/set``.
 The message type determines whether a code identifies an alarm, status or command.
 
-The following example defines messages in the root scope:
+SXL YAML format
+^^^^^^^^^^^^^^^
+
+For each message code, ``attributes`` maps each attribute name to the schema
+for its value. Attributes define command arguments and the return values of
+statuses and alarms. Each command and status must define at least one
+attribute. An alarm can omit ``attributes``.
+
+The following example omits ``scope``, so the SXL name ``nordic/tlc`` sets the
+default scope. The alarm ``lamp/serious`` resolves to ``nordic/tlc/lamp/serious``.
+The ``colors`` attribute is an array whose elements use the named type ``alarmColor``.
 
 .. code-block:: yaml
 
-  scope: /
+  meta:
+    name: nordic/tlc
+    version: 1.3.0
+    schema_version: 3.3.0
+    minimum_core_version: 3.3.0
+  types:
+    alarmColor:
+      type: string
+      enum: [red, yellow, green]
   components:
-    <component-type>:
+    signal_group:
+      description: Signal group
       alarms:
-        A0001:
-          description: alarm description text
-          priority: 1
+        lamp/serious:
+          description: Serious lamp error
+          priority: 2
           category: D
-          externalAlarmCodeId: manufacturer specific alarm text
-          arguments:
-            <argument-1>:
-              type: integer
-              min: 0
-              max: 10
-              description: A0001 argument 1
-      statuses:
-        S0001:
-          description: status description text
-          arguments:
-            <argument-1>:
-              type: string
-              description: S0001 argument 1
-      commands:
-        M0001:
-          description: command description text
-          command: setStatus
-          arguments:
-            <argument-1>:
-              type: boolean
-              description: M0001 argument 1
+          attributes:
+            colors:
+              type: array
+              items:
+                type: alarmColor
+              uniqueItems: true
 
-This example defines:
+The alarm report must include ``colors`` in ``rvs``, for example
+``"rvs": [{"n": "colors", "v": ["red", "yellow"]}]``. The ``colors`` array may be empty.
 
-- An alarm with the :term:`alarm code id` ``A0001``
-- A status with the :term:`status code id` ``S0001``
-- A command with the :term:`command code id` ``M0001``
+Declared attributes are required by default in command requests and in alarm
+reports that carry ``rvs``. List optional attribute names in ``optional`` alongside
+``attributes``. For example, ``optional: [timeout]`` allows the sender to omit the
+``timeout`` argument. Status attributes can be requested and subscribed to individually.
 
-Each with one argument named ``<argument-1>`` using integer, string and boolean
-data types.
+Each attribute value has its own schema written in YAML using JSON Schema
+Draft 2020-12 with the type extensions described below. For example,
+``items`` describes each array element, ``prefixItems`` describes tuple positions,
+and an object-valued attribute uses ``properties`` and ``required`` to define
+the fields within that object. Use ``enum`` for allowed values,
+``minimum`` and ``maximum`` for inclusive bounds, and
+``additionalProperties: false`` to close an object. Quote the type name ``"null"``
+in YAML. An empty schema ``{}`` accepts any JSON value.
+
+A type name can refer to a JSON type, a :ref:`Core data type <data_types>`, or a
+schema in the document's top-level ``types`` mapping. Named schemas can refer to
+one another. Names are case-sensitive and must be distinct from built-in types.
+For Core numeric-string types, ``minimum`` and ``maximum`` describe the numeric
+value encoded in the string. For a comma-separated numeric list the bounds
+apply to every element.
 
 The alarm contains the fields:
 
@@ -227,16 +251,6 @@ The command contains the fields:
 
 - ``description`` is the command description
 - ``command`` is optionally used for RPC (Remote Procedure Call)
-
-An argument contains the fields:
-
-- ``description`` is the argument description
-- ``min`` is the minimum value (only for *number* or *integer* data types)
-- ``max`` is the maximum value (only for *number* or *integer* data types)
-- ``type`` is the :ref:`data type<data_types>`
-
-At least one argument is required for commands and statuses, but they are
-optional in alarms.
 
 .. _alarm-description:
 
@@ -312,34 +326,22 @@ The following table defines the functional differences between message types.
 
 Arguments and return values
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Argument and return values make it possible to send extra information in
-messages. It is possible to send binary data (base64), such as bitmap
-pictures or other data, both to a site and to a supervision system. The
-signal exchange list must clarify exactly which data type is used
-in each case. There is no limitation of the number of arguments and
-return values which can be defined for a given message. Argument and return
-values are defined as extra columns for each row in the signal exchange
-list.
+An SXL can define any number of attributes for a message code. Each entry
+in the corresponding RSMP array carries the attribute name in ``n``.
+Binary values, such as bitmap images, use the ``base64`` type.
 
-- Arguments can be sent with command messages
-- Return values can be sent with response on status requests or as extra
-  information with alarm messages
+.. table:: Named values in RSMP messages
 
-The following table defines the message types which support arguments and
-return values. 
+   ============================  ============  =======  =======
+   Message type                  Role          Array    Value
+   ============================  ============  =======  =======
+   Alarm report                  Return value  ``rvs``  ``v``
+   StatusResponse, StatusUpdate  Return value  ``sS``   ``s``
+   CommandRequest                Argument      ``arg``  ``v``
+   CommandResponse               Return value  ``rvs``  ``v``
+   ============================  ============  =======  =======
 
-.. tabularcolumns:: |\Yl{0.20}|\Yl{0.20}|\Yl{0.20}|
-
-.. table:: Support for arguments and return values
-
-   =================  ========  ============
-   Message type       Argument  Return value
-   =================  ========  ============
-   Alarm              No        Yes
-   Aggregated status  No        No
-   Status             No        Yes
-   Commands           Yes       No
-   =================  ========  ============
+Aggregated status messages carry Core-defined state bits.
 
 .. _sxl-composition:
 
