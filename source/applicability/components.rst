@@ -26,7 +26,7 @@ Segments contain only ASCII letters (``A-Z``, ``a-z``), digits (``0-9``),
 hyphens and underscores. SXL names use only lowercase letters. Component IDs
 also allow plus signs and equal signs.
 
-An :ref:`SXL scope <sxl-scope>` starts with a slash. The root scope is ``/``.
+A named :ref:`SXL scope <sxl-scope>` follows the same path rules. The root scope is ``/``.
 :ref:`Component selectors <addressing-components>` have separate syntax for selecting subtrees, all components or no component.
 
 .. _component-type:

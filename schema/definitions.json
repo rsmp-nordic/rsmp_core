@@ -112,10 +112,10 @@
     ]
   },
   "sxl_scope": {
-    "description" : "Absolute scope of the SXL document",
-    "allOf" : [
-      { "$ref" : "#/rsmp_string" },
-      { "pattern" : "^/(?:[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)?$" }
+    "description" : "Effective SXL scope",
+    "anyOf" : [
+      { "$ref" : "#/identifier_path" },
+      { "const" : "/" }
     ]
   },
   "boolean": {

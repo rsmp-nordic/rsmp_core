@@ -1604,9 +1604,9 @@ The initial Version request sent by the site contains:
         ],
         "SXL": "1.3.0",
         "SXLS": [
-            { "name": "nordic/traffic_light_controller", "version": "1.3.0", "scope": "/nordic/tlc" },
-            { "name": "nordic/traffic_light_controller/advanced", "version": "1.3.4", "scope": "/nordic/tlc" },
-            { "name": "variable_message_sign", "version": "1.0.6", "scope": "/eu/vms" }
+            { "name": "nordic/traffic_light_controller", "version": "1.3.0", "scope": "nordic/tlc" },
+            { "name": "nordic/traffic_light_controller/advanced", "version": "1.3.4", "scope": "nordic/tlc" },
+            { "name": "variable_message_sign", "version": "1.0.6", "scope": "eu/vms" }
         ]
    }
 
@@ -1651,7 +1651,7 @@ Each item in the ``SXLS`` array must be an object with the following content:
    ======= ======== ==================== 
    name    string   SXL name, e.g. ``nordic/traffic_light_controller``
    version string   Version of the SXL, e.g. "1.3.0".
-   scope   string   :ref:`Scope <sxl-scope>` of the SXL. The site must send ``/`` if the document uses the root scope.
+   scope   string   :ref:`Scope <sxl-scope>` of the SXL. Send the SXL name if the document omits ``scope``, or ``/`` for root.
    ======= ======== ====================
 
 If the site supports multiple versions of an SXL, the latest must be specified.
