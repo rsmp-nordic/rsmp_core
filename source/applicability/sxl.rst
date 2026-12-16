@@ -1,88 +1,188 @@
 .. _signal-exchange-list:
 
-Signal Exchange List
-====================
+Signal Exchange List (SXL)
+==========================
+A signal exchange list (:term:`SXL`) specifies the interface for a type of equipment or area of functionality.
 
-The signal exchange list is an important functional part of RSMP.
-Since the contents of every message using RSMP is dynamic, a predefined
-signal exchange list (:term:`SXL`) is prerequisite in order to be able to
-establish communication.
+An SXL is identified by its name, and is published with a version following Semantic Versioning (SemVer) rules.
 
-The signal exchange list defines the alarms, commands and statuses which is
-possible to send and receive for each object type.
+An SXL is defined using YAML format.
 
-The SXL can be defined by either a YAML file or an Excel file using predefined
-principles which is defined below.
+An SXL defines component types, and the alarm, command, and status messages used to interact with these component types.
 
-Object types
-------------
+An SXL can depend on other SXLs, and can then rely on component types and message codes from these SXLs.
 
-An **object type** defines a type of object that can exist in a site,
-i.e. "LED". Each object type can have a set of alarms, statuses and
-commands associated with it.
+A site implements one or more SXLs.
 
-Using the Excel format; objects types are defined in it's own sheet.
-Using the YAML format; each object type is defined like this:
+.. _sxl-overview:
 
-.. code-block:: yaml
+Overview
+--------
 
-   objects:
-     object-type:
+.. _sxl-name:
 
-Where ``object-type`` is the name of the object type. For instance,
-"Traffic Light Controller".
+Name and Description
+^^^^^^^^^^^^^^^^^^^^
+An SXL is identified by a ``name``, e.g. ``nordic/tlc`` or ``nordic/tlc/advanced``.
 
-Depending on applicability, each object type can either have it's own
-series or common series of alarm suffix (alarmCodeId), status codes
-(statusCodeId) and command codes (commandCodeId).
+Forward slashes can be used to organize names in a hierarchy.
+Names follow :ref:`identifier-paths`, using only lowercase ASCII letters,
+digits, hyphens and underscores within each segment. Leading or trailing
+slashes and empty segments are not allowed.
 
-Message types
--------------
+A site cannot use two SXLs with the same name. SXL names should therefore be globally unique.
 
-The message types **Alarm**, **Aggregated status**, **Status** and **Commands**
-are defined in the SXL.
+To enhance visibility and interoperability, RSMP Nordic maintains a global registry of unique SXL names.
+To register an SXL, the name must be unique. If it relates to a specific country or region it
+must include a top-level part in the form ``<country_code>/...`` or ``<region>/...``,
+e.g. ``se/...`` or ``eu/...``.
 
-Using the Excel format; alarms, aggregated status, status and commands are
-defined in their own sheet.
+Unregistered SXLs can be used, but are not guaranteed to be unique and could therefore cause name clashes
+if used together with other SXLs. We therefore recommend registering all SXLs that are intended for public use.
 
-Using the YAML format; each message type is defined like this:
+Some legacy SXL use names without slashes, e.g. ``tlc`` for the Nordic Traffic Light Controller SXL.
+
+The ``description`` gives a short, human-readable description of the SXL.
 
 .. code-block:: yaml
 
-  objects:
-    object-type:
-      aggregated_status:
-        1:
-          title: Local mode
-          description: In local mode
-        2:
-          title: No Communications
-        3:
-          title: High priority fault
-          description: Fail safe mode
-        4:
-          title: Medium Priority Fault
-          description: Medium priority fault, but not in fail safe mode
-        5:
-          title: Low Priority Fault
-        6:
-          title: Connected / Normal - In Use
-        7:
-          title: Connected / Normal - Idle
-        8:
-          title: Not Connected
-      functional_position:
-        position-1: start
-        position-2: stop
+  meta:
+    name: nordic/tlc
+    description: Nordic Traffic Light Controllers
+
+.. _sxl-version:
+
+Version
+^^^^^^^
+An SXL has a version, e.g. ``1.3.1``, which must follow Semantic Versioning conventions.
+
+Given a version number MAJOR.MINOR.PATCH, you must increment the:
+
+- MAJOR version when you make incompatible changes
+- MINOR version when you add functionality in a backward compatible manner
+- PATCH version when you make backward compatible bug fixes
+
+Preview and build info cannot be used as part of version strings.
+
+SXL versions are used to determine whether a site and the supervisor have compatible versions,
+and when resolving dependencies between SXLs.
+
+
+.. code-block:: yaml
+
+  meta:
+    version: 1.3.1
+
+SXL versions are used to determine which SXLs can be used on the connection.
+How this is done is explained in :ref:`version-negotiation`.
+
+.. _sxl-scope:
+
+Scope
+^^^^^
+The top-level ``scope`` sets the scope for component types and message codes throughout an SXL document.
+If ``scope`` is omitted, the scope is the SXL's :ref:`name <sxl-name>`. A named scope such as
+``nordic/tlc`` follows :ref:`identifier-paths` and has no leading or trailing slash.
+Set ``scope: /`` to select the root scope.
+
+Within the SXL, a component type or message code without a leading slash resolves relative to
+the document scope. For example, in scope ``nordic/tlc``, the command ``plan/set`` resolves to
+``nordic/tlc/plan/set``. A leading slash resolves a name from the root and is removed from the
+fully qualified identifier. For example, ``/other/dl`` refers to the component type ``other/dl``
+supplied by a dependency. A message defined for that component type still resolves from the
+document scope unless its code starts with a slash.
+
+In the root scope, definitions can use their fully qualified names directly.
+
+.. code-block:: yaml
+
+  scope: /
+  components:
+    nordic/tlc/tc:
+      alarms:
+        nordic/tlc/deadlock:
+          description: Signal plan causes deadlock
+      statuses:
+        nordic/tlc/plan/current:
+          description: Get the current signal plan
+      commands:
+        nordic/tlc/plan/set:
+          description: Set signal plan
+
+An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
+
+.. code-block:: yaml
+
+  meta:
+    name: nordic/tlc
+  components:
+    tc:
+      alarms:
+        deadlock:
+          description: Signal plan causes deadlock
+      statuses:
+        plan/current:
+          description: Get the current signal plan
+      commands:
+        plan/set:
+          description: Set signal plan
+
+RSMP messages must use fully qualified component types and message codes without a leading slash.
+For either example, a command request uses ``nordic/tlc/plan/set`` and a deadlock alarm uses ``nordic/tlc/deadlock``.
+
+The base SXL ``nordic/tlc`` uses its name as its default scope. The extension ``nordic/tlc/advanced``
+can set ``scope: nordic/tlc`` to define additional messages in the same scope.
+SXLs used together must define distinct fully qualified component types and message codes.
+Sharing a scope allows an SXL to be split into modules, extended, or replaced while preserving existing identifiers.
+
+.. _sxl-component-types:
+
+Component Types
+^^^^^^^^^^^^^^^
+An SXL defines the available :term:`component` types. Components are the logical or physical part of a site.
+
+.. code-block:: yaml
+
+  meta:
+    name: nordic/tlc
+  components:
+    sg:
+      description: Signal group
+    dl:
+      description: Detector logic
+
+Each type must have a short description.
+
+.. _sxl-messages:
+
+Messages
+--------
+
+The content of **Alarm**, **Status** and **Command** messages is defined in the SXL.
+The :ref:`aggregated-status-message` and its :ref:`state-bits` are defined solely
+by the core specification.
+
+.. _message-code-ids:
+
+Fully qualified message code IDs follow :ref:`identifier-paths`. For example, the command
+``plan/set`` in :ref:`scope <sxl-scope>` ``nordic/tlc`` has the code ID ``nordic/tlc/plan/set``.
+The message type determines whether a code identifies an alarm, status or command.
+
+The following example defines messages in the root scope:
+
+.. code-block:: yaml
+
+  scope: /
+  components:
+    <component-type>:
       alarms:
         A0001:
           description: alarm description text
           priority: 1
           category: D
           externalAlarmCodeId: manufacturer specific alarm text
-          externalNtsAlarmCodeId: 0000
           arguments:
-            argument-1:
+            <argument-1>:
               type: integer
               min: 0
               max: 10
@@ -91,7 +191,7 @@ Using the YAML format; each message type is defined like this:
         S0001:
           description: status description text
           arguments:
-            argument-1:
+            <argument-1>:
               type: string
               description: S0001 argument 1
       commands:
@@ -99,11 +199,9 @@ Using the YAML format; each message type is defined like this:
           description: command description text
           command: setStatus
           arguments:
-            argument-1:
+            <argument-1>:
               type: boolean
               description: M0001 argument 1
-
-  ..
 
 This example defines:
 
@@ -111,7 +209,7 @@ This example defines:
 - A status with the :term:`status code id` ``S0001``
 - A command with the :term:`command code id` ``M0001``
 
-Each with one argument named ``argument-1`` using integer, string and boolean
+Each with one argument named ``<argument-1>`` using integer, string and boolean
 data types.
 
 The alarm contains the fields:
@@ -120,7 +218,6 @@ The alarm contains the fields:
 - ``category`` is the alarm category
 - ``priority`` is the alarm priority
 - ``externalAlarmCodeId`` is the :term:`External alarm code id`
-- ``externalNtsAlarmCodeId`` is the :term:`External NTS alarm code id`
 
 The status contains the fields:
 
@@ -138,26 +235,8 @@ An argument contains the fields:
 - ``max`` is the maximum value (only for *number* or *integer* data types)
 - ``type`` is the :ref:`data type<data_types>`
 
-At least one argument are required for command and statuses, but they are
+At least one argument is required for commands and statuses, but they are
 optional in alarms.
-
-
-.. note::
-
-    In the Excel version of the SXL, there is no separate min and max columns.
-    Instead, allowed values can be defined using the Value column according
-    to the following example: [0-100], where 0 is the minimum value and 100 is
-    the maximum value.
-
-The aggregated status contains the fields:
-
-- ``functional_position`` is the :term:`Functional position`
-
-- ``functional_state`` is the :term:`Functional state`
-
-- ``1-8`` is an array of eight booleans. Each with a title and optional
-  description. See :ref:`state-bits`
-
 
 .. _alarm-description:
 
@@ -166,14 +245,14 @@ Alarm description
 The format of the description is free of choice but has the following
 requirements:
 
-- Description is unique for the object type
+- Description is unique for the component type
 - Description is defined in cooperation with the Purchaser before use
 
 .. _alarm-category:
 
 Alarm category
 ^^^^^^^^^^^^^^
-The alarm category is defined in by a single character, either ``T`` or ``D``.
+The alarm category is defined by a single character, either ``T`` or ``D``.
 
 ==========  ===============
 Value       Description
@@ -183,7 +262,7 @@ D           Technical alarm
 ==========  ===============
 
 A **traffic alarm** indicates events in the traffic related functions or the
-technical processes that affects traffic.
+technical processes that affect traffic.
 
 A couple of examples from a tunnel:
 
@@ -218,41 +297,35 @@ Functional differences between message types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 The following table defines the functional differences between message types.
 
-.. tabularcolumns:: |\Yl{0.20}|\Yl{0.40}|\Yl{0.40}|
+.. tabularcolumns:: |\Yl{0.20}|\Yl{0.40}|
 
 .. table:: Functional differences
 
-   =================  =========================================  ================================
-   Message type       Sent when                                  Adapted to be transmitted to NTS
-   =================  =========================================  ================================
-   Alarm              On change *or* request                     Yes
-   Aggregated status  On change *or* request                     Yes
-   Status             On request *or* according to subscription  No
-   Command            On request                                 Yes, partly (functional status)
-   =================  =========================================  ================================
-
-.. note::
-   In addition of :term:`functional position`, the Excel version of the SXL
-   can also differentiate between different kinds of command messages using
-   :term:`maneuver` and :term:`parameter` sections. However, their use has no
-   functional significance from a protocol point of view.
+   =================  =========================================
+   Message type       Sent when
+   =================  =========================================
+   Alarm              On change *or* request
+   Aggregated status  On establishment, change *or* request
+   Status             On request *or* according to subscription
+   Command            On request
+   =================  =========================================
 
 Arguments and return values
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Argument and return values makes it possible to send extra information in
+Argument and return values make it possible to send extra information in
 messages. It is possible to send binary data (base64), such as bitmap
-pictures or other data, both to a site and to supervision system. The
-signal exchange list must clarify exactly which data type which is used
+pictures or other data, both to a site and to a supervision system. The
+signal exchange list must clarify exactly which data type is used
 in each case. There is no limitation of the number of arguments and
 return values which can be defined for a given message. Argument and return
-values is defined as extra columns for each row in the signal exchange
+values are defined as extra columns for each row in the signal exchange
 list.
 
 - Arguments can be sent with command messages
-- Return values can be send with response on status requests or as extra
+- Return values can be sent with response on status requests or as extra
   information with alarm messages
 
-The following table defines the message types which supports arguments and
+The following table defines the message types which support arguments and
 return values. 
 
 .. tabularcolumns:: |\Yl{0.20}|\Yl{0.20}|\Yl{0.20}|
@@ -268,32 +341,86 @@ return values.
    Commands           Yes       No
    =================  ========  ============
 
-Required signals
-----------------
+.. _sxl-composition:
 
-Status messages
-^^^^^^^^^^^^^^^
+Composition
+-----------
 
-Version of component
-""""""""""""""""""""
-To make sure that the site is equipped with the correct version of
-components and to simplify troubleshooting there need to exists a special
-status to request version of a component.
+.. _sxl-dependencies:
 
-Current date and time
-"""""""""""""""""""""
-To make sure that the site is configured with the correct date and time
-there needs to be a special status to request this. This type of status is
-especially important for those implementations where the equipment's
-protocol interface and the rest of it's logic doesn't share the same
-clock. Please note that UTC should be used.
+Dependencies
+^^^^^^^^^^^^
+An SXL can declare dependency on other SXLs. It can then rely on the definitions of component types,
+message codes or behaviour from those SXLs.
 
-Command messages
-^^^^^^^^^^^^^^^^
+For example, a basic SXL ``nordic/tlc`` might define the component type ``nordic/tlc/dl`` for detector logics,
+and some messages to interact with this component type.
 
-Change date and time
-""""""""""""""""""""
-If the automatic time synchronization is missing or disabled there should
-be a possibility to set the date and time using a special command. Please
-note that UTC should be used.
+Another SXL ``nordic/tlc/advanced`` might depend on ``nordic/tlc``.
+It can then define a command like ``nordic/tlc/adaptive`` which operates on the component type ``nordic/tlc/dl`` already
+defined in ``nordic/tlc``
 
+Dependencies are listed using SXL names and a version requirement string.
+The order of dependencies is not significant.
+
+.. code-block:: yaml
+
+  meta:
+    name: nordic/tlc/advanced
+  scope: nordic/tlc
+  dependencies:
+    nordic/tlc: "~4.3"
+
+Version requirement strings support exact version, comparison operators ``>``, ``>=``, ``<``, ``<=`` and the compatibility operator ``~``.
+
+.. list-table:: Version requirement operators
+   :header-rows: 1
+
+   * - Requirement
+     - Translation
+   * - "1.3.1"
+     - exact version 1.3.1 only
+   * - ">=1.3.0"
+     - version 1.3.0 or higher
+   * - "<2.0.0"
+     - any version lower than 2.0.0
+   * - "~1.3"
+     - any version from 1.3 compatible with it according to semantic versioning rules, i.e. >=1.3.0 and <2.0.0.
+
+Two comparison operators can be combined with ``and``:
+
+.. list-table:: Version requirement combination
+   :header-rows: 1
+
+   * - Requirement
+     - Translation
+   * - ">=1.3.0 and <2.0.0"
+     - any version from 1.3.0 (inclusive) to 2.0.0 (exclusive)
+
+To ensure that dependency resolution works as intended, you must update
+the SXL version correctly when making changes to an SXL, according to Semantic
+Versioning (SemVer) rules, please see the section on :ref:`sxl-version`.
+
+Before an SXL is published or updated, dependencies must be resolved to
+ensure that dependencies can be met and no component types or message codes clash.
+
+If resolution succeeds, a manifest is produced which lists the exact version of all SXLs in the dependency tree,
+including the SXL itself. The manifest must be published together with the SXL.
+
+
+.. _sxl-list:
+
+SXL List
+^^^^^^^^
+A site can support one or more SXL. The supported SXLs are listed as part of the Version message sent by
+the site as part of the connection handshake.
+
+For each SXL, the site must send its name, exact version and :ref:`scope <sxl-scope>`. Order is not significant.
+
+If an SXL is listed, the site must implement the full SXL, including all components, messages and behavior defined
+in the SXL.
+
+Dependency SXLs will not be exposed unless explicitly listed by the site.
+For example, if a site lists ``nordic/tlc/advanced`` but not ``nordic/tlc``,
+the supervisor will not be able to use any of the messages defined in ``nordic/tlc``,
+even if ``nordic/tlc/advanced`` depends on ``nordic/tlc``.
