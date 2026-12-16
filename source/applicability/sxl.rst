@@ -81,20 +81,22 @@ How this is done is explained in :ref:`version-negotiation`.
 Scope
 ^^^^^
 The top-level ``scope`` sets the scope for component types and message codes throughout an SXL document.
-The scope is an absolute path, e.g. ``/nordic/tlc``. Each path segment consists of one or more
-letters (A-Z, a-z), digits, hyphens or underscores. A single slash separates segments.
-Only the root scope (``/``) ends with a slash. If ``scope`` is omitted, the scope is the root.
+If ``scope`` is omitted, the scope is the SXL's :ref:`name <sxl-name>`. A named scope such as
+``nordic/tlc`` follows :ref:`identifier-paths` and has no leading or trailing slash.
+Set ``scope: /`` to select the root scope.
 
-A name without a leading slash resolves from the document scope. For example, in scope
-``/nordic/tlc``, the command ``plan/set`` resolves to ``nordic/tlc/plan/set``.
-A reference beginning with a slash resolves from the root. For example, ``/other/dl`` refers
-to the component type ``other/dl`` supplied by a dependency. A message defined for that component
-type still takes its scope from the document.
+Within the SXL, a component type or message code without a leading slash resolves relative to
+the document scope. For example, in scope ``nordic/tlc``, the command ``plan/set`` resolves to
+``nordic/tlc/plan/set``. A leading slash resolves a name from the root and is removed from the
+fully qualified identifier. For example, ``/other/dl`` refers to the component type ``other/dl``
+supplied by a dependency. A message defined for that component type still resolves from the
+document scope unless its code starts with a slash.
 
-The following SXL does not define a scope and therefore default to root scope:
+In the root scope, definitions can use their fully qualified names directly.
 
 .. code-block:: yaml
 
+  scope: /
   components:
     nordic/tlc/tc:
       alarms:
@@ -107,11 +109,12 @@ The following SXL does not define a scope and therefore default to root scope:
         nordic/tlc/plan/set:
           description: Set signal plan
 
-The same definitions can be written relative to a scope:
+An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
 
 .. code-block:: yaml
 
-  scope: /nordic/tlc
+  meta:
+    name: nordic/tlc
   components:
     tc:
       alarms:
@@ -127,8 +130,8 @@ The same definitions can be written relative to a scope:
 RSMP messages must use fully qualified component types and message codes without a leading slash.
 For either example, a command request uses ``nordic/tlc/plan/set`` and a deadlock alarm uses ``nordic/tlc/deadlock``.
 
-An SXL's name and scope are independent. For example, ``nordic/traffic_light_controller`` and
-``nordic/traffic_light_controller/advanced`` can both use the scope ``/nordic/tlc``.
+An explicit scope can differ from the SXL name. For example, ``nordic/traffic_light_controller`` and
+``nordic/traffic_light_controller/advanced`` can both set ``scope: nordic/tlc``.
 SXLs used together must define distinct fully qualified component types and message codes.
 Sharing a scope allows an SXL to be split into modules, extended, or replaced while preserving existing identifiers.
 
@@ -140,10 +143,11 @@ An SXL defines the available :term:`component` types. Components are the logical
 
 .. code-block:: yaml
 
+  scope: nordic/tlc
   components:
-    nordic/tlc/sg:
+    sg:
       description: Signal group
-    nordic/tlc/dl:
+    dl:
       description: Detector logic
 
 Each type must have a short description.
@@ -167,6 +171,7 @@ The following example defines messages in the root scope:
 
 .. code-block:: yaml
 
+  scope: /
   components:
     <component-type>:
       alarms:

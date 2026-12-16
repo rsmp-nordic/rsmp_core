@@ -19,17 +19,17 @@ describe 'Version' do
       {
         "name" => "nordic/traffic_light_controller",
         "version" => "1.3.0",
-        "scope" => "/nordic/tlc"
+        "scope" => "nordic/tlc"
       },
       {
         "name" => "nordic/traffic_light_controller/advanced",
         "version" => "1.3.4",
-        "scope" => "/nordic/tlc"
+        "scope" => "nordic/tlc"
       },
       {
         "name" => "variable_message_sign",
         "version" => "1.0.6",
-        "scope" => "/eu/vms"
+        "scope" => "eu/vms"
       }
     ]
   }}
@@ -194,7 +194,7 @@ describe 'Version' do
   end
 
   it 'rejects malformed SXL scopes' do
-    ['', 'nordic/tlc', '/nordic/tlc/', '/nordic//tlc', '/nordic/..'].each do |scope|
+    ['', '/nordic/tlc', 'nordic/tlc/', 'nordic//tlc', 'nordic/..', 'tlc+1', "tlc\n", nil].each do |scope|
       request['SXLS'].first['scope'] = scope
       expect( validate(request) ).not.to be_nil
     end
