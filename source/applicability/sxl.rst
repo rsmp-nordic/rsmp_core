@@ -23,7 +23,7 @@ Overview
 
 Name and Description
 ^^^^^^^^^^^^^^^^^^^^
-An SXL is identified by a ``name``, e.g. ``nordic/traffic_light_controller`` or ``nordic/traffic_light_controller/advanced``.
+An SXL is identified by a ``name``, e.g. ``nordic/tlc`` or ``nordic/tlc/advanced``.
 
 Forward slashes can be used to organize names in a hierarchy.
 Names follow :ref:`identifier-paths`, using only lowercase ASCII letters,
@@ -42,13 +42,13 @@ if used together with other SXLs. We therefore recommend registering all SXLs th
 
 Some legacy SXL use names without slashes, e.g. ``tlc`` for the Nordic Traffic Light Controller SXL.
 
-An SXL also has a ``description``, which is a short human-readable text e.g. ``Traffic Light Controller``.
+The ``description`` gives a short, human-readable description of the SXL.
 
 .. code-block:: yaml
 
   meta:
-    name: nordic/traffic_light_controller/advanced
-    description: Nordic Traffic Light Controller Advanced Functionality
+    name: nordic/tlc
+    description: Nordic Traffic Light Controllers
 
 .. _sxl-version:
 
@@ -130,8 +130,8 @@ An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
 RSMP messages must use fully qualified component types and message codes without a leading slash.
 For either example, a command request uses ``nordic/tlc/plan/set`` and a deadlock alarm uses ``nordic/tlc/deadlock``.
 
-An explicit scope can differ from the SXL name. For example, ``nordic/traffic_light_controller`` and
-``nordic/traffic_light_controller/advanced`` can both set ``scope: nordic/tlc``.
+The base SXL ``nordic/tlc`` uses its name as its default scope. The extension ``nordic/tlc/advanced``
+can set ``scope: nordic/tlc`` to define additional messages in the same scope.
 SXLs used together must define distinct fully qualified component types and message codes.
 Sharing a scope allows an SXL to be split into modules, extended, or replaced while preserving existing identifiers.
 
@@ -143,7 +143,8 @@ An SXL defines the available :term:`component` types. Components are the logical
 
 .. code-block:: yaml
 
-  scope: nordic/tlc
+  meta:
+    name: nordic/tlc
   components:
     sg:
       description: Signal group
@@ -352,20 +353,23 @@ Dependencies
 An SXL can declare dependency on other SXLs. It can then rely on the definitions of component types,
 message codes or behaviour from those SXLs.
 
-For example, a basic SXL ``nordic/traffic_light_controller`` might define the component type ``nordic/tlc/dl`` for detector logics,
+For example, a basic SXL ``nordic/tlc`` might define the component type ``nordic/tlc/dl`` for detector logics,
 and some messages to interact with this component type.
 
-Another SXL ``nordic/traffic_light_controller/advanced`` might depend on ``nordic/traffic_light_controller``.
+Another SXL ``nordic/tlc/advanced`` might depend on ``nordic/tlc``.
 It can then define a command like ``nordic/tlc/adaptive`` which operates on the component type ``nordic/tlc/dl`` already
-defined in ``nordic/traffic_light_controller``
+defined in ``nordic/tlc``
 
 Dependencies are listed using SXL names and a version requirement string.
 The order of dependencies is not significant.
 
 .. code-block:: yaml
 
+  meta:
+    name: nordic/tlc/advanced
+  scope: nordic/tlc
   dependencies:
-    nordic/traffic_light_controller: "~4.3"
+    nordic/tlc: "~4.3"
 
 Version requirement strings support exact version, comparison operators ``>``, ``>=``, ``<``, ``<=`` and the compatibility operator ``~``.
 
@@ -417,6 +421,6 @@ If an SXL is listed, the site must implement the full SXL, including all compone
 in the SXL.
 
 Dependency SXLs will not be exposed unless explicitly listed by the site.
-For example, if a site lists ``nordic/traffic_light_controller/advanced`` but not ``nordic/traffic_light_controller``,
-the supervisor will not be able to use any of the messages defined in ``nordic/traffic_light_controller``,
-even if ``nordic/traffic_light_controller/advanced`` depends on ``nordic/traffic_light_controller``.
+For example, if a site lists ``nordic/tlc/advanced`` but not ``nordic/tlc``,
+the supervisor will not be able to use any of the messages defined in ``nordic/tlc``,
+even if ``nordic/tlc/advanced`` depends on ``nordic/tlc``.
