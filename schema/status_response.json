@@ -14,7 +14,7 @@
         "properties": {
           "sCI" : { "$ref": "definitions.json#/status_code" },
           "n" : { "description" : "Unique reference of the value", "type" : "string" },
-          "s" : { "description" : "Value"},
+          "s" : { "description" : "Value defined by the SXL" },
           "q" : { "description" : "Quality", "type" : "string", "enum" : [ "recent", "old", "undefined", "unknown"] }
         },
         "if": {
@@ -25,11 +25,6 @@
         "then": {
           "properties": {
             "s" : { "type" : "null" }
-          }
-        },
-        "else": {
-          "properties": {
-            "s" : { "type" : ["string","array"] }
           }
         },
         "required" : [ "sCI", "n", "s", "q" ],
