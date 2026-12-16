@@ -500,7 +500,8 @@ be empty (i.e. <strong>[]</strong>) if no return values are defined.</p>
 </tbody>
 </table>
 <p>The following table describes the content for each return value which is
-defined by the signal exchange list (SXL).</p>
+defined by the signal exchange list (SXL). The value <code class="docutils literal notranslate"><span class="pre">v</span></code> can be any JSON
+type permitted by the SXL for that name.</p>
 <table class="docutils align-default" id="id27">
 <caption><span class="caption-number">Table 4.9 </span><span class="caption-text">Return values</span><a class="headerlink" href="#id27" title="Link to this table"></a></caption>
 <thead>
@@ -1061,6 +1062,9 @@ See also the <a class="reference internal" href="data_types.html#data-types"><sp
 </tr>
 </tbody>
 </table>
+<p>In StatusResponse and StatusUpdate, when <code class="docutils literal notranslate"><span class="pre">q</span></code> is <code class="docutils literal notranslate"><span class="pre">recent</span></code> or <code class="docutils literal notranslate"><span class="pre">old</span></code>, the
+value <code class="docutils literal notranslate"><span class="pre">s</span></code> can be any JSON type permitted by the SXL for that status code
+and name. When <code class="docutils literal notranslate"><span class="pre">q</span></code> is <code class="docutils literal notranslate"><span class="pre">unknown</span></code> or <code class="docutils literal notranslate"><span class="pre">undefined</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code> must be <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 <p>The following table describes additional variable content of the message.</p>
 <table class="docutils align-default" id="id35">
 <caption><span class="caption-number">Table 4.17 </span><span class="caption-text">Return value quality</span><a class="headerlink" href="#id35" title="Link to this table"></a></caption>
