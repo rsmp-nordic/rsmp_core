@@ -23,9 +23,7 @@ Overview
 
 Name and Description
 ^^^^^^^^^^^^^^^^^^^^
-An SXL is identified by a ``name``, e.g. ``traffic_light_controller`` or ``traffic_light_controller/advanced``.
-
-An SXL also has a ``description``, which is a short human-readable text e.g. "Traffic Light Controller".
+An SXL is identified by a ``name``, e.g. ``nordic/tlc`` or ``nordic/tlc/advanced``.
 
 Forward slashes can be used to organize names in a hierarchy.
 Names follow :ref:`identifier-paths`, using only lowercase ASCII letters,
@@ -44,18 +42,13 @@ if used together with other SXLs. We therefore recommend registering all SXLs th
 
 Some legacy SXL use names without slashes, e.g. ``tlc`` for the Nordic Traffic Light Controller SXL.
 
-An SXL also has a ``description``, which is a short human-readable text e.g. ``Traffic Light Controller``.
-
-RSMP Nordic maintains a registry of unique SXL names. An SXL that relates to a specific country or region
-must indicate this in the name as ``<country_code>/...`` or ``<region>/...``.
+The ``description`` gives a short, human-readable description of the SXL.
 
 .. code-block:: yaml
 
   meta:
-    name: traffic_light_controller/advanced
-    description: Advanced Traffic Light Controller Functionality
-
-Note: Some legacy SXLs use names without a country code or region, e.g. ``tlc`` for the Nordic Traffic Light Controller SXL.
+    name: nordic/tlc
+    description: Nordic Traffic Light Controllers
 
 .. _sxl-version:
 
@@ -83,46 +76,45 @@ and when resolving dependencies between SXLs.
 SXL versions are used to determine which SXLs can be used on the connection.
 How this is done is explained in :ref:`version-negotiation`.
 
-.. _sxl-prefix:
+.. _sxl-scope:
 
-Prefix
-^^^^^^
-An SXL can optionally define a prefix which will be prepended to all component types and message codes
-in the SXL, e.g. ``tlc/`` for a traffic light controller SXL.
+Scope
+^^^^^
+The top-level ``scope`` sets the scope for component types and message codes throughout an SXL document.
+If ``scope`` is omitted, the scope is the SXL's :ref:`name <sxl-name>`. A named scope such as
+``nordic/tlc`` follows :ref:`identifier-paths` and has no leading or trailing slash.
+Set ``scope: /`` to select the root scope.
 
-A prefix follows :ref:`identifier-paths`, using ASCII letters, digits, hyphens
-and underscores within each segment, followed by exactly one trailing slash.
-It must not start with a slash or contain empty segments. Multiple segments
-are allowed, e.g. ``nordic/tlc/``.
+Within the SXL, a component type or message code without a leading slash resolves relative to
+the document scope. For example, in scope ``nordic/tlc``, the command ``plan/set`` resolves to
+``nordic/tlc/plan/set``. A leading slash resolves a name from the root and is removed from the
+fully qualified identifier. For example, ``/other/dl`` refers to the component type ``other/dl``
+supplied by a dependency. A message defined for that component type still resolves from the
+document scope unless its code starts with a slash.
 
-If you intend to define everything under the same scope, e.g. ``tlc/``, it is recommended to define a prefix.
-It guarantees that everything in the SXL will be scoped under the same prefix and avoids having to repeat the same prefix
-string everywhere. It also makes it easy to change the prefix if this is ever needed.
-
-Using a prefix has no functional difference from manually including the same prefix in all component types and message codes definitions.
-When using the SXL you must still refer to component types and message code ids using their full paths including the prefix.
-
-For example, this SXL defines everything by manually using ``tlc/`` as a prefix everywhere:
+In the root scope, definitions can use their fully qualified names directly.
 
 .. code-block:: yaml
 
+  scope: /
   components:
-    tlc/tc:
+    nordic/tlc/tc:
       alarms:
-        tlc/deadlock:
+        nordic/tlc/deadlock:
           description: Signal plan causes deadlock
       statuses:
-        tlc/plan/current:
+        nordic/tlc/plan/current:
           description: Get the current signal plan
       commands:
-        tlc/plan/set:
+        nordic/tlc/plan/set:
           description: Set signal plan
 
-Using a prefix, the SXL can be defined like this:
+An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
 
 .. code-block:: yaml
 
-  prefix: tlc/
+  meta:
+    name: nordic/tlc
   components:
     tc:
       alarms:
@@ -135,20 +127,13 @@ Using a prefix, the SXL can be defined like this:
         plan/set:
           description: Set signal plan
 
-The result is the same and you still need to use the full paths, e.g. "tlc/plan/set" when changing the signal plan,
-or ``tlc/deadlock`` when sending a deadlock alarm.
+RSMP messages must use fully qualified component types and message codes without a leading slash.
+For either example, a command request uses ``nordic/tlc/plan/set`` and a deadlock alarm uses ``nordic/tlc/deadlock``.
 
-A prefix should be short and does not have to mirror the SXL name. You must ensure that SXLs expected to
-be used together do not define the same component types or message codes.
-
-For example, a traffic light controller SXL like ``traffic_light_controller`` could use the prefix ``tlc/``.
-
-Two different SXLs can use the same prefix, as long as they either don't define the same component types or message codes,
-or are not intended to be used together on the same site. The ability for different SXLs to use the same prefix supports use cases like:
-
-- modularity: splitting a large SXL into smaller SXLs all using the same prefix.
-- extensions:  a new SXL which adds functionality under a prefix defined in an existing SXL.
-- replacement: a new SXL that is compatible with an existing SXL, and can be used as a replacement.
+The base SXL ``nordic/tlc`` uses its name as its default scope. The extension ``nordic/tlc/advanced``
+can set ``scope: nordic/tlc`` to define additional messages in the same scope.
+SXLs used together must define distinct fully qualified component types and message codes.
+Sharing a scope allows an SXL to be split into modules, extended, or replaced while preserving existing identifiers.
 
 .. _sxl-component-types:
 
@@ -158,10 +143,12 @@ An SXL defines the available :term:`component` types. Components are the logical
 
 .. code-block:: yaml
 
+  meta:
+    name: nordic/tlc
   components:
-    tlc/sg:
+    sg:
       description: Signal group
-    tlc/dl:
+    dl:
       description: Detector logic
 
 Each type must have a short description.
@@ -177,16 +164,15 @@ by the core specification.
 
 .. _message-code-ids:
 
-Message code IDs follow :ref:`identifier-paths`, using ASCII letters, digits,
-hyphens and underscores within each segment. They must not have leading or
-trailing slashes or empty segments. The full code ID includes any
-:ref:`SXL prefix <sxl-prefix>`, e.g. ``tlc/plan/set``.
+Fully qualified message code IDs follow :ref:`identifier-paths`. For example, the command
+``plan/set`` in :ref:`scope <sxl-scope>` ``nordic/tlc`` has the code ID ``nordic/tlc/plan/set``.
 The message type determines whether a code identifies an alarm, status or command.
 
-Each message type is defined like this:
+The following example defines messages in the root scope:
 
 .. code-block:: yaml
 
+  scope: /
   components:
     <component-type>:
       alarms:
@@ -216,8 +202,6 @@ Each message type is defined like this:
             <argument-1>:
               type: boolean
               description: M0001 argument 1
-
-  ..
 
 This example defines:
 
@@ -369,20 +353,23 @@ Dependencies
 An SXL can declare dependency on other SXLs. It can then rely on the definitions of component types,
 message codes or behaviour from those SXLs.
 
-For example, a basic SXL ``traffic_light_controller`` might define the component type ``tlc/dl`` for detector logics,
+For example, a basic SXL ``nordic/tlc`` might define the component type ``nordic/tlc/dl`` for detector logics,
 and some messages to interact with this component type.
 
-Another SXL ``traffic_light_controller/advanced`` might depend on ``traffic_light_controller``.
-It can then define a command like ``tlc/adaptive`` which operates on the component type ``tlc/dl`` already
-defined in ``traffic_light_controller``
+Another SXL ``nordic/tlc/advanced`` might depend on ``nordic/tlc``.
+It can then define a command like ``nordic/tlc/adaptive`` which operates on the component type ``nordic/tlc/dl`` already
+defined in ``nordic/tlc``
 
 Dependencies are listed using SXL names and a version requirement string.
 The order of dependencies is not significant.
 
 .. code-block:: yaml
 
+  meta:
+    name: nordic/tlc/advanced
+  scope: nordic/tlc
   dependencies:
-    traffic_light_controller: "~4.3"
+    nordic/tlc: "~4.3"
 
 Version requirement strings support exact version, comparison operators ``>``, ``>=``, ``<``, ``<=`` and the compatibility operator ``~``.
 
@@ -428,12 +415,12 @@ SXL List
 A site can support one or more SXL. The supported SXLs are listed as part of the Version message sent by
 the site as part of the connection handshake.
 
-Each SXL is specified using the SXL name and an exact version. Order is not significant.
+For each SXL, the site must send its name, exact version and :ref:`scope <sxl-scope>`. Order is not significant.
 
 If an SXL is listed, the site must implement the full SXL, including all components, messages and behavior defined
 in the SXL.
 
 Dependency SXLs will not be exposed unless explicitly listed by the site.
-For example, if a site lists ``traffic_light_controller/advanced`` but not ``traffic_light_controller``,
-the supervisor will not be able to use any of the messages defined in ``traffic_light_controller``,
-even if ``traffic_light_controller/advanced`` depends on ``traffic_light_controller``.
+For example, if a site lists ``nordic/tlc/advanced`` but not ``nordic/tlc``,
+the supervisor will not be able to use any of the messages defined in ``nordic/tlc``,
+even if ``nordic/tlc/advanced`` depends on ``nordic/tlc``.

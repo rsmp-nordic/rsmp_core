@@ -8,7 +8,7 @@ Definitions
    Alarm code id
        Identity of an alarm. See :ref:`message code ID syntax <message-code-ids>`.
 
-       Examples include *Ayyyy*, where *yyyy* is a unique number.
+       Examples on the wire include ``A0001`` and ``nordic/tlc/deadlock``. See :ref:`sxl-scope`.
 
    Code id
        A code id identifies alarms, commands and statuses. See :term:`Alarm code id`,
@@ -18,7 +18,7 @@ Definitions
    Command code id
        Identity of a command. See :ref:`message code ID syntax <message-code-ids>`.
 
-       Examples include *Myyyy*, where *yyyy* is a unique number.
+       Examples on the wire include ``M0001`` and ``nordic/tlc/plan/set``.
 
    External alarm code id
        Manufacturer specific alarm code and alarm description.
@@ -92,9 +92,9 @@ Definitions
       E.g. alarms, statuses and commands
 
    Status code id
-      Identity of a status. See :ref:`message code ID syntax <message-code-ids>`.
+      Identity of a status
 
-      Examples include *Syyyy*, where *yyyy* is a unique number.
+      Examples on the wire include ``S0001`` and ``nordic/tlc/plan/current``.
 
    TCP/IP
        Transfer Control Protocol/Internet Protocol

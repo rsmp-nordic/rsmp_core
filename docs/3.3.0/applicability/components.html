@@ -122,15 +122,14 @@ are not.</p>
 <p>Segments contain only ASCII letters (<code class="docutils literal notranslate"><span class="pre">A-Z</span></code>, <code class="docutils literal notranslate"><span class="pre">a-z</span></code>), digits (<code class="docutils literal notranslate"><span class="pre">0-9</span></code>),
 hyphens and underscores. SXL names use only lowercase letters. Component IDs
 also allow plus signs and equal signs.</p>
-<p>An <a class="reference internal" href="sxl.html#sxl-prefix"><span class="std std-ref">SXL prefix</span></a> follows the same path rules but ends with
-exactly one slash. <a class="reference internal" href="#addressing-components"><span class="std std-ref">Component selectors</span></a> have
-separate syntax for selecting subtrees, all components or no component.</p>
+<p>A named <a class="reference internal" href="sxl.html#sxl-scope"><span class="std std-ref">SXL scope</span></a> follows the same path rules. The root scope is <code class="docutils literal notranslate"><span class="pre">/</span></code>.
+<a class="reference internal" href="#addressing-components"><span class="std std-ref">Component selectors</span></a> have separate syntax for selecting subtrees, all components or no component.</p>
 </section>
 <section id="component-type">
 <span id="id3"></span><h2><span class="section-number">4.8.2. </span>Component Type<a class="headerlink" href="#component-type" title="Link to this heading"></a></h2>
 <p>Component types are defined by SXLs.</p>
-<p>For example, an SXL for traffic light controllers might define the component types <code class="docutils literal notranslate"><span class="pre">tlc/sg</span></code> for
-signal groups and <code class="docutils literal notranslate"><span class="pre">tlc/dl</span></code> for detector logics.</p>
+<p>For example, an SXL for traffic light controllers might define the component types <code class="docutils literal notranslate"><span class="pre">nordic/tlc/sg</span></code> for
+signal groups and <code class="docutils literal notranslate"><span class="pre">nordic/tlc/dl</span></code> for detector logics.</p>
 <p>Component types are used in SXLs when defining which alarms, commands and statuses apply to which components.</p>
 <p>Component types must be unique within the SXL where they are defined, but does not have to be globally unique.
 The SXLs that define the same component type therefore canont be used together on the same site.</p>
@@ -162,7 +161,7 @@ of a traffic light controller under the path <code class="docutils literal notra
 component type in a component ID, or include it at a specific location in the ID.</p>
 <p>You cannot safely infer the component type from the component ID alone.
 Instead you should rely on the <code class="docutils literal notranslate"><span class="pre">ComponentList</span></code> message, which will explicitly list the component
-types of all components, e.g. <code class="docutils literal notranslate"><span class="pre">tlc/sg</span></code> for signal group component.</p>
+types of all components, e.g. <code class="docutils literal notranslate"><span class="pre">nordic/tlc/sg</span></code> for signal group component.</p>
 <section id="addressing-components">
 <span id="id5"></span><h3><span class="section-number">4.8.3.1. </span>Addressing Components<a class="headerlink" href="#addressing-components" title="Link to this heading"></a></h3>
 <p>A single component is addressed using its full ID, e.g. <code class="docutils literal notranslate"><span class="pre">dl/radar/1</span></code> or <code class="docutils literal notranslate"><span class="pre">KK+AG0503=001SG001</span></code>.</p>

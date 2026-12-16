@@ -1695,7 +1695,7 @@ send information such as site identity and communication options.</p>
 <ul class="simple">
 <li><p>Site Id.</p></li>
 <li><p>Supported RSMP core versions</p></li>
-<li><p>Supported SXLs and their versions</p></li>
+<li><p>Supported SXLs, their versions and their scopes</p></li>
 </ul>
 <div class="highlight-json notranslate" id="json-version-request"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">     </span><span class="nt">&quot;mType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rSMsg&quot;</span><span class="p">,</span>
@@ -1711,9 +1711,9 @@ send information such as site identity and communication options.</p>
 <span class="w">     </span><span class="p">],</span>
 <span class="w">     </span><span class="nt">&quot;SXL&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.0&quot;</span><span class="p">,</span>
 <span class="w">     </span><span class="nt">&quot;SXLS&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;traffic_light_controller&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tlc/&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;traffic_light_controller/advanced&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tlc/&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;variable_message_sign&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.6&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;vms/&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc/advanced&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;variable_message_sign&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.6&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eu/vms&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">     </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
@@ -1771,15 +1771,15 @@ Duplicate SXL names are not allowed in the request.</p>
 <tbody>
 <tr class="row-even"><td><p>name</p></td>
 <td><p>string</p></td>
-<td><p>SXL name, e.g. <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code></p></td>
+<td><p>SXL name, e.g. <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>version</p></td>
 <td><p>string</p></td>
 <td><p>Version of the SXL, e.g. “1.3.0”.</p></td>
 </tr>
-<tr class="row-even"><td><p>prefix</p></td>
+<tr class="row-even"><td><p>scope</p></td>
 <td><p>string</p></td>
-<td><p>(Optional) Prefix defined in the SXL. Omitted if the SXL does not define a prefix.</p></td>
+<td><p><a class="reference internal" href="sxl.html#sxl-scope"><span class="std std-ref">Scope</span></a> of the SXL. Send the SXL name if the document omits <code class="docutils literal notranslate"><span class="pre">scope</span></code>, or <code class="docutils literal notranslate"><span class="pre">/</span></code> for root.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1806,8 +1806,8 @@ Version ordering is defined in <a class="reference internal" href="transport_of_
 <span class="w">      </span><span class="p">],</span>
 <span class="w">      </span><span class="nt">&quot;supervisorId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;O+14439=481WA001&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;SXLS&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;traffic_light_controller&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.0&quot;</span><span class="w"> </span><span class="p">},</span>
-<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;traffic_light_controller/advanced&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.3.0&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc/advanced&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsupported&quot;</span><span class="w"> </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;variable_message_sign&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mismatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;supported&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;2.0.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;2.0.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;2.1.0&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;traffic_data&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;expected&quot;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
@@ -1816,8 +1816,8 @@ Version ordering is defined in <a class="reference internal" href="transport_of_
 </pre></div>
 </div>
 <p>JSon code 25: A Version Response message</p>
-<p>In this example, only the SXL <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code> will be used.</p>
-<p>The SXL <code class="docutils literal notranslate"><span class="pre">traffic_light_controller/advanced</span></code> is not used, because the supervisor
+<p>In this example, only the SXL <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> will be used.</p>
+<p>The SXL <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code> is not used, because the supervisor
 does not support that SXL.</p>
 <p>The SXL <code class="docutils literal notranslate"><span class="pre">variable_message_sign</span></code> is not used, because the supervisor does not support the version 1.0.6 specified by the site.
 The supervisor lists the versions it supports, in this case 2.0.0, 2.0.1 and 2.1.0.</p>
@@ -1872,7 +1872,7 @@ Duplicate SXL names are not allowed.</p>
 <tbody>
 <tr class="row-even"><td><p>name</p></td>
 <td><p>string</p></td>
-<td><p>SXL name, e.g. <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code>. Unless <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">expected</span></code>, it must match an SXL name in the Version request.</p></td>
+<td><p>SXL name, e.g. <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>. Unless <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">expected</span></code>, it must match an SXL name in the Version request.</p></td>
 </tr>
 <tr class="row-odd"><td><p>status</p></td>
 <td><p>string</p></td>
@@ -1946,21 +1946,21 @@ If the supervisor doesn’t have any configuration for the site, it can use the 
 <div class="highlight-json notranslate" id="json-componentlist"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">     </span><span class="nt">&quot;mType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rSMsg&quot;</span><span class="p">,</span>
 <span class="w">     </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ComponentList&quot;</span><span class="p">,</span>
-<span class="w">     </span><span class="nt">&quot;mId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-47g8-h9i0-j1k2l3m4n5o6&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="nt">&quot;mId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-4789-a012-3456789abcde&quot;</span><span class="p">,</span>
 <span class="w">     </span><span class="nt">&quot;components&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">         </span><span class="p">{</span>
 <span class="w">             </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;detectors/radar/1&quot;</span><span class="p">,</span>
-<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tlc/dl&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc/dl&quot;</span><span class="p">,</span>
 <span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Bus Detection A1 Northbound&quot;</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span>
 <span class="w">             </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;groups/2&quot;</span><span class="p">,</span>
-<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tlc/sg&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc/sg&quot;</span><span class="p">,</span>
 <span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal Group A1 North&quot;</span>
 <span class="w">         </span><span class="p">},</span>
 <span class="w">         </span><span class="p">{</span>
 <span class="w">             </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;groups/10&quot;</span><span class="p">,</span>
-<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tlc/sg&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nordic/tlc/sg&quot;</span><span class="p">,</span>
 <span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Signal Group B2 South&quot;</span>
 <span class="w">         </span><span class="p">}</span>
 <span class="w">     </span><span class="p">]</span>

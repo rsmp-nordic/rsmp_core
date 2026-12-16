@@ -61,7 +61,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#overview">4.9.1. Overview</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#name-and-description">4.9.1.1. Name and Description</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#version">4.9.1.2. Version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prefix">4.9.1.3. Prefix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scope">4.9.1.3. Scope</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#component-types">4.9.1.4. Component Types</a></li>
 </ul>
 </li>
@@ -125,8 +125,7 @@
 <span id="sxl-overview"></span><h2><span class="section-number">4.9.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <section id="name-and-description">
 <span id="sxl-name"></span><h3><span class="section-number">4.9.1.1. </span>Name and Description<a class="headerlink" href="#name-and-description" title="Link to this heading"></a></h3>
-<p>An SXL is identified by a <code class="docutils literal notranslate"><span class="pre">name</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code> or <code class="docutils literal notranslate"><span class="pre">traffic_light_controller/advanced</span></code>.</p>
-<p>An SXL also has a <code class="docutils literal notranslate"><span class="pre">description</span></code>, which is a short human-readable text e.g. “Traffic Light Controller”.</p>
+<p>An SXL is identified by a <code class="docutils literal notranslate"><span class="pre">name</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> or <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code>.</p>
 <p>Forward slashes can be used to organize names in a hierarchy.
 Names follow <a class="reference internal" href="components.html#identifier-paths"><span class="std std-ref">Identifier Paths</span></a>, using only lowercase ASCII letters,
 digits, hyphens and underscores within each segment. Leading or trailing
@@ -139,15 +138,12 @@ e.g. <code class="docutils literal notranslate"><span class="pre">se/...</span><
 <p>Unregistered SXLs can be used, but are not guaranteed to be unique and could therefore cause name clashes
 if used together with other SXLs. We therefore recommend registering all SXLs that are intended for public use.</p>
 <p>Some legacy SXL use names without slashes, e.g. <code class="docutils literal notranslate"><span class="pre">tlc</span></code> for the Nordic Traffic Light Controller SXL.</p>
-<p>An SXL also has a <code class="docutils literal notranslate"><span class="pre">description</span></code>, which is a short human-readable text e.g. <code class="docutils literal notranslate"><span class="pre">Traffic</span> <span class="pre">Light</span> <span class="pre">Controller</span></code>.</p>
-<p>RSMP Nordic maintains a registry of unique SXL names. An SXL that relates to a specific country or region
-must indicate this in the name as <code class="docutils literal notranslate"><span class="pre">&lt;country_code&gt;/...</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;region&gt;/...</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">description</span></code> gives a short, human-readable description of the SXL.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">meta</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traffic_light_controller/advanced</span>
-<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Advanced Traffic Light Controller Functionality</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nordic/tlc</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nordic Traffic Light Controllers</span>
 </pre></div>
 </div>
-<p>Note: Some legacy SXLs use names without a country code or region, e.g. <code class="docutils literal notranslate"><span class="pre">tlc</span></code> for the Nordic Traffic Light Controller SXL.</p>
 </section>
 <section id="version">
 <span id="sxl-version"></span><h3><span class="section-number">4.9.1.2. </span>Version<a class="headerlink" href="#version" title="Link to this heading"></a></h3>
@@ -168,35 +164,36 @@ and when resolving dependencies between SXLs.</p>
 <p>SXL versions are used to determine which SXLs can be used on the connection.
 How this is done is explained in <a class="reference internal" href="transport_of_data.html#version-negotiation"><span class="std std-ref">Version negotiation</span></a>.</p>
 </section>
-<section id="prefix">
-<span id="sxl-prefix"></span><h3><span class="section-number">4.9.1.3. </span>Prefix<a class="headerlink" href="#prefix" title="Link to this heading"></a></h3>
-<p>An SXL can optionally define a prefix which will be prepended to all component types and message codes
-in the SXL, e.g. <code class="docutils literal notranslate"><span class="pre">tlc/</span></code> for a traffic light controller SXL.</p>
-<p>A prefix follows <a class="reference internal" href="components.html#identifier-paths"><span class="std std-ref">Identifier Paths</span></a>, using ASCII letters, digits, hyphens
-and underscores within each segment, followed by exactly one trailing slash.
-It must not start with a slash or contain empty segments. Multiple segments
-are allowed, e.g. <code class="docutils literal notranslate"><span class="pre">nordic/tlc/</span></code>.</p>
-<p>If you intend to define everything under the same scope, e.g. <code class="docutils literal notranslate"><span class="pre">tlc/</span></code>, it is recommended to define a prefix.
-It guarantees that everything in the SXL will be scoped under the same prefix and avoids having to repeat the same prefix
-string everywhere. It also makes it easy to change the prefix if this is ever needed.</p>
-<p>Using a prefix has no functional difference from manually including the same prefix in all component types and message codes definitions.
-When using the SXL you must still refer to component types and message code ids using their full paths including the prefix.</p>
-<p>For example, this SXL defines everything by manually using <code class="docutils literal notranslate"><span class="pre">tlc/</span></code> as a prefix everywhere:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">components</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tlc/tc</span><span class="p">:</span>
+<section id="scope">
+<span id="sxl-scope"></span><h3><span class="section-number">4.9.1.3. </span>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>The top-level <code class="docutils literal notranslate"><span class="pre">scope</span></code> sets the scope for component types and message codes throughout an SXL document.
+If <code class="docutils literal notranslate"><span class="pre">scope</span></code> is omitted, the scope is the SXL’s <a class="reference internal" href="#sxl-name"><span class="std std-ref">name</span></a>. A named scope such as
+<code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> follows <a class="reference internal" href="components.html#identifier-paths"><span class="std std-ref">Identifier Paths</span></a> and has no leading or trailing slash.
+Set <code class="docutils literal notranslate"><span class="pre">scope:</span> <span class="pre">/</span></code> to select the root scope.</p>
+<p>Within the SXL, a component type or message code without a leading slash resolves relative to
+the document scope. For example, in scope <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>, the command <code class="docutils literal notranslate"><span class="pre">plan/set</span></code> resolves to
+<code class="docutils literal notranslate"><span class="pre">nordic/tlc/plan/set</span></code>. A leading slash resolves a name from the root and is removed from the
+fully qualified identifier. For example, <code class="docutils literal notranslate"><span class="pre">/other/dl</span></code> refers to the component type <code class="docutils literal notranslate"><span class="pre">other/dl</span></code>
+supplied by a dependency. A message defined for that component type still resolves from the
+document scope unless its code starts with a slash.</p>
+<p>In the root scope, definitions can use their fully qualified names directly.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="nt">components</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">nordic/tlc/tc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">alarms</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">tlc/deadlock</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nordic/tlc/deadlock</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Signal plan causes deadlock</span>
 <span class="w">    </span><span class="nt">statuses</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">tlc/plan/current</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nordic/tlc/plan/current</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Get the current signal plan</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">tlc/plan/set</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nordic/tlc/plan/set</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Set signal plan</span>
 </pre></div>
 </div>
-<p>Using a prefix, the SXL can be defined like this:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tlc/</span>
+<p>An SXL named <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> can use its default scope for the same definitions.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">meta</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nordic/tlc</span>
 <span class="nt">components</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tc</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">alarms</span><span class="p">:</span>
@@ -210,26 +207,22 @@ When using the SXL you must still refer to component types and message code ids 
 <span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Set signal plan</span>
 </pre></div>
 </div>
-<p>The result is the same and you still need to use the full paths, e.g. “tlc/plan/set” when changing the signal plan,
-or <code class="docutils literal notranslate"><span class="pre">tlc/deadlock</span></code> when sending a deadlock alarm.</p>
-<p>A prefix should be short and does not have to mirror the SXL name. You must ensure that SXLs expected to
-be used together do not define the same component types or message codes.</p>
-<p>For example, a traffic light controller SXL like <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code> could use the prefix <code class="docutils literal notranslate"><span class="pre">tlc/</span></code>.</p>
-<p>Two different SXLs can use the same prefix, as long as they either don’t define the same component types or message codes,
-or are not intended to be used together on the same site. The ability for different SXLs to use the same prefix supports use cases like:</p>
-<ul class="simple">
-<li><p>modularity: splitting a large SXL into smaller SXLs all using the same prefix.</p></li>
-<li><p>extensions:  a new SXL which adds functionality under a prefix defined in an existing SXL.</p></li>
-<li><p>replacement: a new SXL that is compatible with an existing SXL, and can be used as a replacement.</p></li>
-</ul>
+<p>RSMP messages must use fully qualified component types and message codes without a leading slash.
+For either example, a command request uses <code class="docutils literal notranslate"><span class="pre">nordic/tlc/plan/set</span></code> and a deadlock alarm uses <code class="docutils literal notranslate"><span class="pre">nordic/tlc/deadlock</span></code>.</p>
+<p>The base SXL <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> uses its name as its default scope. The extension <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code>
+can set <code class="docutils literal notranslate"><span class="pre">scope:</span> <span class="pre">nordic/tlc</span></code> to define additional messages in the same scope.
+SXLs used together must define distinct fully qualified component types and message codes.
+Sharing a scope allows an SXL to be split into modules, extended, or replaced while preserving existing identifiers.</p>
 </section>
 <section id="component-types">
 <span id="sxl-component-types"></span><h3><span class="section-number">4.9.1.4. </span>Component Types<a class="headerlink" href="#component-types" title="Link to this heading"></a></h3>
 <p>An SXL defines the available <a class="reference internal" href="../definitions.html#term-Component"><span class="xref std std-term">component</span></a> types. Components are the logical or physical part of a site.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">components</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">tlc/sg</span><span class="p">:</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">meta</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nordic/tlc</span>
+<span class="nt">components</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">sg</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Signal group</span>
-<span class="w">  </span><span class="nt">tlc/dl</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dl</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Detector logic</span>
 </pre></div>
 </div>
@@ -241,13 +234,12 @@ or are not intended to be used together on the same site. The ability for differ
 <p>The content of <strong>Alarm</strong>, <strong>Status</strong> and <strong>Command</strong> messages is defined in the SXL.
 The <a class="reference internal" href="basic_structure.html#aggregated-status-message"><span class="std std-ref">Aggregated status message</span></a> and its <a class="reference internal" href="basic_structure.html#state-bits"><span class="std std-ref">State bits</span></a> are defined solely
 by the core specification.</p>
-<p id="message-code-ids">Message code IDs follow <a class="reference internal" href="components.html#identifier-paths"><span class="std std-ref">Identifier Paths</span></a>, using ASCII letters, digits,
-hyphens and underscores within each segment. They must not have leading or
-trailing slashes or empty segments. The full code ID includes any
-<a class="reference internal" href="#sxl-prefix"><span class="std std-ref">SXL prefix</span></a>, e.g. <code class="docutils literal notranslate"><span class="pre">tlc/plan/set</span></code>.
+<p id="message-code-ids">Fully qualified message code IDs follow <a class="reference internal" href="components.html#identifier-paths"><span class="std std-ref">Identifier Paths</span></a>. For example, the command
+<code class="docutils literal notranslate"><span class="pre">plan/set</span></code> in <a class="reference internal" href="#sxl-scope"><span class="std std-ref">scope</span></a> <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> has the code ID <code class="docutils literal notranslate"><span class="pre">nordic/tlc/plan/set</span></code>.
 The message type determines whether a code identifies an alarm, status or command.</p>
-<p>Each message type is defined like this:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">components</span><span class="p">:</span>
+<p>The following example defines messages in the root scope:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="nt">components</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">&lt;component-type&gt;</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">alarms</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">A0001</span><span class="p">:</span>
@@ -276,8 +268,6 @@ The message type determines whether a code identifies an alarm, status or comman
 <span class="w">          </span><span class="nt">&lt;argument-1&gt;</span><span class="p">:</span>
 <span class="w">            </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boolean</span>
 <span class="w">            </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">M0001 argument 1</span>
-
-<span class="l l-Scalar l-Scalar-Plain">..</span>
 </pre></div>
 </div>
 <p>This example defines:</p>
@@ -455,15 +445,18 @@ return values.</p>
 <span id="sxl-dependencies"></span><h3><span class="section-number">4.9.3.1. </span>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
 <p>An SXL can declare dependency on other SXLs. It can then rely on the definitions of component types,
 message codes or behaviour from those SXLs.</p>
-<p>For example, a basic SXL <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code> might define the component type <code class="docutils literal notranslate"><span class="pre">tlc/dl</span></code> for detector logics,
+<p>For example, a basic SXL <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code> might define the component type <code class="docutils literal notranslate"><span class="pre">nordic/tlc/dl</span></code> for detector logics,
 and some messages to interact with this component type.</p>
-<p>Another SXL <code class="docutils literal notranslate"><span class="pre">traffic_light_controller/advanced</span></code> might depend on <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code>.
-It can then define a command like <code class="docutils literal notranslate"><span class="pre">tlc/adaptive</span></code> which operates on the component type <code class="docutils literal notranslate"><span class="pre">tlc/dl</span></code> already
-defined in <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code></p>
+<p>Another SXL <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code> might depend on <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>.
+It can then define a command like <code class="docutils literal notranslate"><span class="pre">nordic/tlc/adaptive</span></code> which operates on the component type <code class="docutils literal notranslate"><span class="pre">nordic/tlc/dl</span></code> already
+defined in <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code></p>
 <p>Dependencies are listed using SXL names and a version requirement string.
 The order of dependencies is not significant.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">dependencies</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">traffic_light_controller</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~4.3&quot;</span>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">meta</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nordic/tlc/advanced</span>
+<span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nordic/tlc</span>
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">nordic/tlc</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~4.3&quot;</span>
 </pre></div>
 </div>
 <p>Version requirement strings support exact version, comparison operators <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> and the compatibility operator <code class="docutils literal notranslate"><span class="pre">~</span></code>.</p>
@@ -515,13 +508,13 @@ including the SXL itself. The manifest must be published together with the SXL.<
 <span id="id4"></span><h3><span class="section-number">4.9.3.2. </span>SXL List<a class="headerlink" href="#sxl-list" title="Link to this heading"></a></h3>
 <p>A site can support one or more SXL. The supported SXLs are listed as part of the Version message sent by
 the site as part of the connection handshake.</p>
-<p>Each SXL is specified using the SXL name and an exact version. Order is not significant.</p>
+<p>For each SXL, the site must send its name, exact version and <a class="reference internal" href="#sxl-scope"><span class="std std-ref">scope</span></a>. Order is not significant.</p>
 <p>If an SXL is listed, the site must implement the full SXL, including all components, messages and behavior defined
 in the SXL.</p>
 <p>Dependency SXLs will not be exposed unless explicitly listed by the site.
-For example, if a site lists <code class="docutils literal notranslate"><span class="pre">traffic_light_controller/advanced</span></code> but not <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code>,
-the supervisor will not be able to use any of the messages defined in <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code>,
-even if <code class="docutils literal notranslate"><span class="pre">traffic_light_controller/advanced</span></code> depends on <code class="docutils literal notranslate"><span class="pre">traffic_light_controller</span></code>.</p>
+For example, if a site lists <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code> but not <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>,
+the supervisor will not be able to use any of the messages defined in <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>,
+even if <code class="docutils literal notranslate"><span class="pre">nordic/tlc/advanced</span></code> depends on <code class="docutils literal notranslate"><span class="pre">nordic/tlc</span></code>.</p>
 </section>
 </section>
 </section>

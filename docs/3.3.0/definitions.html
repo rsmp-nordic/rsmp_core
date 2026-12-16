@@ -79,14 +79,14 @@
 <span id="id1"></span><h1><span class="section-number">1. </span>Definitions<a class="headerlink" href="#definitions" title="Link to this heading"></a></h1>
 <dl class="glossary">
 <dt id="term-Alarm-code-id">Alarm code id<a class="headerlink" href="#term-Alarm-code-id" title="Link to this term"></a></dt><dd><p>Identity of an alarm. See <a class="reference internal" href="applicability/sxl.html#message-code-ids"><span class="std std-ref">message code ID syntax</span></a>.</p>
-<p>Examples include <em>Ayyyy</em>, where <em>yyyy</em> is a unique number.</p>
+<p>Examples on the wire include <code class="docutils literal notranslate"><span class="pre">A0001</span></code> and <code class="docutils literal notranslate"><span class="pre">nordic/tlc/deadlock</span></code>. See <a class="reference internal" href="applicability/sxl.html#sxl-scope"><span class="std std-ref">Scope</span></a>.</p>
 </dd>
 <dt id="term-Code-id">Code id<a class="headerlink" href="#term-Code-id" title="Link to this term"></a></dt><dd><p>A code id identifies alarms, commands and statuses. See <a class="reference internal" href="#term-Alarm-code-id"><span class="xref std std-term">Alarm code id</span></a>,
 <a class="reference internal" href="#term-Command-code-id"><span class="xref std std-term">Command code id</span></a> and <a class="reference internal" href="#term-Status-code-id"><span class="xref std std-term">Status code id</span></a>.
 The syntax is defined under <a class="reference internal" href="applicability/sxl.html#message-code-ids"><span class="std std-ref">message code IDs</span></a>.</p>
 </dd>
 <dt id="term-Command-code-id">Command code id<a class="headerlink" href="#term-Command-code-id" title="Link to this term"></a></dt><dd><p>Identity of a command. See <a class="reference internal" href="applicability/sxl.html#message-code-ids"><span class="std std-ref">message code ID syntax</span></a>.</p>
-<p>Examples include <em>Myyyy</em>, where <em>yyyy</em> is a unique number.</p>
+<p>Examples on the wire include <code class="docutils literal notranslate"><span class="pre">M0001</span></code> and <code class="docutils literal notranslate"><span class="pre">nordic/tlc/plan/set</span></code>.</p>
 </dd>
 <dt id="term-External-alarm-code-id">External alarm code id<a class="headerlink" href="#term-External-alarm-code-id" title="Link to this term"></a></dt><dd><p>Manufacturer specific alarm code and alarm description.
 Includes manufacturer, model, internal alarm code och additional
@@ -140,8 +140,8 @@ level</p>
 which is possible to send to a specific equipment or component.
 E.g. alarms, statuses and commands</p>
 </dd>
-<dt id="term-Status-code-id">Status code id<a class="headerlink" href="#term-Status-code-id" title="Link to this term"></a></dt><dd><p>Identity of a status. See <a class="reference internal" href="applicability/sxl.html#message-code-ids"><span class="std std-ref">message code ID syntax</span></a>.</p>
-<p>Examples include <em>Syyyy</em>, where <em>yyyy</em> is a unique number.</p>
+<dt id="term-Status-code-id">Status code id<a class="headerlink" href="#term-Status-code-id" title="Link to this term"></a></dt><dd><p>Identity of a status</p>
+<p>Examples on the wire include <code class="docutils literal notranslate"><span class="pre">S0001</span></code> and <code class="docutils literal notranslate"><span class="pre">nordic/tlc/plan/current</span></code>.</p>
 </dd>
 <dt id="term-TCP-IP">TCP/IP<a class="headerlink" href="#term-TCP-IP" title="Link to this term"></a></dt><dd><p>Transfer Control Protocol/Internet Protocol</p>
 </dd>
