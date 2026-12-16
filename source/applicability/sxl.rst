@@ -105,15 +105,19 @@ In the root scope, definitions can use their fully qualified names directly.
   scope: /
   components:
     nordic/tlc/tc:
-      alarms:
-        nordic/tlc/deadlock:
-          description: Signal plan causes deadlock
-      statuses:
-        nordic/tlc/plan/current:
-          description: Get the current signal plan
-      commands:
-        nordic/tlc/plan/set:
-          description: Set signal plan
+      description: Traffic light controller
+  alarms:
+    nordic/tlc/deadlock:
+      description: Signal plan causes deadlock
+      targets: {component: [nordic/tlc/tc]}
+  statuses:
+    nordic/tlc/plan/current:
+      description: Get the current signal plan
+      targets: {component: [nordic/tlc/tc]}
+  commands:
+    nordic/tlc/plan/set:
+      description: Set signal plan
+      targets: {component: [nordic/tlc/tc]}
 
 An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
 
@@ -123,15 +127,19 @@ An SXL named ``nordic/tlc`` can use its default scope for the same definitions.
     name: nordic/tlc
   components:
     tc:
-      alarms:
-        deadlock:
-          description: Signal plan causes deadlock
-      statuses:
-        plan/current:
-          description: Get the current signal plan
-      commands:
-        plan/set:
-          description: Set signal plan
+      description: Traffic light controller
+  alarms:
+    deadlock:
+      description: Signal plan causes deadlock
+      targets: {component: [tc]}
+  statuses:
+    plan/current:
+      description: Get the current signal plan
+      targets: {component: [tc]}
+  commands:
+    plan/set:
+      description: Set signal plan
+      targets: {component: [tc]}
 
 RSMP messages must use fully qualified component types and message codes without a leading slash.
 For either example, a command request uses ``nordic/tlc/plan/set`` and a deadlock alarm uses ``nordic/tlc/deadlock``.
@@ -174,6 +182,37 @@ Fully qualified message code IDs follow :ref:`identifier-paths`. For example, th
 ``plan/set`` in :ref:`scope <sxl-scope>` ``nordic/tlc`` has the code ID ``nordic/tlc/plan/set``.
 The message type determines whether a code identifies an alarm, status or command.
 
+An SXL defines its message codes under the top-level ``alarms``, ``statuses`` and ``commands`` keys.
+
+.. _sxl-targets:
+
+Targets
+^^^^^^^
+Each alarm, status or command definition must include a ``targets`` mapping. For an alarm,
+the mapping must contain only ``component``, listing one or more allowed component types.
+For example, ``targets: {component: [sg, dl]}`` allows the alarm to address one signal group
+or one detector logic per message.
+
+A status or command must declare at least one of the following target forms. Omitting an
+entry means that the code does not accept that target form.
+
+.. code-block:: yaml
+
+  targets:
+    component: [sg, dl]
+    subtree: [sg, dl]
+    site: true
+
+* ``component`` lists the types accepted for a single component.
+* ``subtree`` lists the component types selected within a subtree. The resulting collection can include
+  a mix of the listed types. The SXL defines what the message means for that collection.
+* ``site: true`` accepts the site itself as a target.
+
+Component types in ``targets`` follow the same :ref:`scope rules <sxl-scope>` as their definitions.
+For example, in scope ``nordic/tlc``, ``sg`` resolves to ``nordic/tlc/sg`` and ``/other/dl`` resolves to ``other/dl``.
+See :ref:`addressing-components` for the corresponding ``cId`` selectors and
+:ref:`component_ordering` for the order of selected components.
+
 SXL YAML format
 ^^^^^^^^^^^^^^^
 
@@ -200,17 +239,18 @@ The ``colors`` attribute is an array whose elements use the named type ``alarmCo
   components:
     signal_group:
       description: Signal group
-      alarms:
-        lamp/serious:
-          description: Serious lamp error
-          priority: 2
-          category: D
-          attributes:
-            colors:
-              type: array
-              items:
-                type: alarmColor
-              uniqueItems: true
+  alarms:
+    lamp/serious:
+      description: Serious lamp error
+      targets: {component: [signal_group]}
+      priority: 2
+      category: D
+      attributes:
+        colors:
+          type: array
+          items:
+            type: alarmColor
+          uniqueItems: true
 
 The alarm report must include ``colors`` in ``rvs``, for example
 ``"rvs": [{"n": "colors", "v": ["red", "yellow"]}]``. The ``colors`` array may be empty.
