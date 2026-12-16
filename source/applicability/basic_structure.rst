@@ -1604,8 +1604,8 @@ The initial Version request sent by the site contains:
         ],
         "SXL": "1.3.0",
         "SXLS": [
-            { "name": "nordic/traffic_light_controller", "version": "1.3.0", "scope": "nordic/tlc" },
-            { "name": "nordic/traffic_light_controller/advanced", "version": "1.3.4", "scope": "nordic/tlc" },
+            { "name": "nordic/tlc", "version": "1.3.0", "scope": "nordic/tlc" },
+            { "name": "nordic/tlc/advanced", "version": "1.3.4", "scope": "nordic/tlc" },
             { "name": "variable_message_sign", "version": "1.0.6", "scope": "eu/vms" }
         ]
    }
@@ -1649,7 +1649,7 @@ Each item in the ``SXLS`` array must be an object with the following content:
    ======= ======== ====================
    Element Type     Description  
    ======= ======== ==================== 
-   name    string   SXL name, e.g. ``nordic/traffic_light_controller``
+   name    string   SXL name, e.g. ``nordic/tlc``
    version string   Version of the SXL, e.g. "1.3.0".
    scope   string   :ref:`Scope <sxl-scope>` of the SXL. Send the SXL name if the document omits ``scope``, or ``/`` for root.
    ======= ======== ====================
@@ -1681,8 +1681,8 @@ If the core version can be matched, the supervisor returns a Version response co
          ],
          "supervisorId": "O+14439=481WA001",
          "SXLS": [
-            { "name": "nordic/traffic_light_controller", "status": "ok", "version": "1.3.0" },
-            { "name": "nordic/traffic_light_controller/advanced", "status": "unsupported" },
+            { "name": "nordic/tlc", "status": "ok", "version": "1.3.0" },
+            { "name": "nordic/tlc/advanced", "status": "unsupported" },
             { "name": "variable_message_sign", "status": "mismatch", "supported": ["2.0.0", "2.0.1", "2.1.0"] },
             { "name": "traffic_data", "status": "expected" }
          ],
@@ -1691,9 +1691,9 @@ If the core version can be matched, the supervisor returns a Version response co
 
 JSon code 25: A Version Response message
 
-In this example, only the SXL ``nordic/traffic_light_controller`` will be used.
+In this example, only the SXL ``nordic/tlc`` will be used.
 
-The SXL ``nordic/traffic_light_controller/advanced`` is not used, because the supervisor
+The SXL ``nordic/tlc/advanced`` is not used, because the supervisor
 does not support that SXL.
 
 The SXL ``variable_message_sign`` is not used, because the supervisor does not support the version 1.0.6 specified by the site.
@@ -1735,7 +1735,7 @@ Each item in the ``SXLS`` array must be an object with the following content:
    ========= ======== ====================
    Element   Type     Description
    ========= ======== ====================
-   name      string   SXL name, e.g. ``nordic/traffic_light_controller``. Unless ``status`` is ``expected``, it must match an SXL name in the Version request.
+   name      string   SXL name, e.g. ``nordic/tlc``. Unless ``status`` is ``expected``, it must match an SXL name in the Version request.
    status    string   The status code for this SXL (see table below).
    version   string   (Conditional) If status is "ok" it must match the version in the Version request, otherwise it's omitted.
    supported array    (Conditional) If status is "mismatch" it must be an array of supported versions, otherwise it's omitted.

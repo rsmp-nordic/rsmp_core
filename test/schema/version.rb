@@ -17,12 +17,12 @@ describe 'Version' do
     "SXL" => "1.3.0",
     "SXLS" => [
       {
-        "name" => "nordic/traffic_light_controller",
+        "name" => "nordic/tlc",
         "version" => "1.3.0",
         "scope" => "nordic/tlc"
       },
       {
-        "name" => "nordic/traffic_light_controller/advanced",
+        "name" => "nordic/tlc/advanced",
         "version" => "1.3.4",
         "scope" => "nordic/tlc"
       },
@@ -45,12 +45,12 @@ describe 'Version' do
     "supervisorId" => "RN+SI0001",
     "SXLS" => [
       {
-        "name" => "nordic/traffic_light_controller",
+        "name" => "nordic/tlc",
         "status" => "ok",
         "version" => "1.3.0"
       },
       {
-        "name" => "nordic/traffic_light_controller/advanced",
+        "name" => "nordic/tlc/advanced",
         "status" => "unsupported"
       },
       {
@@ -179,7 +179,7 @@ describe 'Version' do
   end
 
   it 'catches malformed SXLS item in request' do
-    request['SXLS'] = [{ 'name' => 'nordic/traffic_light_controller' }]
+    request['SXLS'] = [{ 'name' => 'nordic/tlc' }]
     expect( validate(request) ).not.to be_nil
   end
 
@@ -265,7 +265,7 @@ describe 'Version' do
   end
 
   it 'catches numeric rejection codes without a status' do
-    response['SXLS'] = [{ 'name' => 'nordic/traffic_light_controller', 'rejected' => 2 }]
+    response['SXLS'] = [{ 'name' => 'nordic/tlc', 'rejected' => 2 }]
     expect( validate(response) ).not.to be_nil
   end
 
