@@ -17,6 +17,29 @@ describe 'StatusUpdate' do
     expect( validate(message) ).to be_nil
   end
 
+  it 'accepts SXL-defined JSON values for recent and old statuses' do
+    entry = message['sS'].first
+    %w[recent old].each do |quality|
+      entry['q'] = quality
+      [nil, false, 3, 0.5, 'red', ['red', 'green'], { 'colors' => [] }].each do |value|
+        entry['s'] = value
+        expect(validate(message)).to be_nil
+      end
+    end
+  end
+
+  it 'requires null for unknown and undefined statuses' do
+    entry = message['sS'].first
+    %w[unknown undefined].each do |quality|
+      entry['q'] = quality
+      entry['s'] = nil
+      expect(validate(message)).to be_nil
+
+      entry['s'] = 'red'
+      expect(validate(message)).to be == [['/sS/0/s', 'null']]
+    end
+  end
+
   it 'catches missing component id' do
     message.delete 'cId'
     expect( validate(message) ).to be == (

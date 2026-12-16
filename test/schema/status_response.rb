@@ -17,26 +17,27 @@ describe 'StatusResponse' do
     expect( validate(message) ).to be_nil
   end
 
-  it 'accepts q=undefined, s=null' do
-    message["sS"].first["q"] = "undefined"
-    message["sS"].first["s"] = nil
-    expect( validate(message) ).to be_nil
+  it 'accepts SXL-defined JSON values for recent and old statuses' do
+    entry = message['sS'].first
+    %w[recent old].each do |quality|
+      entry['q'] = quality
+      [nil, false, 3, 0.5, 'red', ['red', 'green'], { 'colors' => [] }].each do |value|
+        entry['s'] = value
+        expect(validate(message)).to be_nil
+      end
+    end
   end
 
-  it 'rejects q=recent, s=null' do
-    message["sS"].first["q"] = "recent"
-    message["sS"].first["s"] = nil
-    expect( validate(message) ).to be == (
-      [["/sS/0/s", "type"]]
-    )
-  end
+  it 'requires null for unknown and undefined statuses' do
+    entry = message['sS'].first
+    %w[unknown undefined].each do |quality|
+      entry['q'] = quality
+      entry['s'] = nil
+      expect(validate(message)).to be_nil
 
-  it 'rejects q=undefined, s=string' do
-    message["sS"].first["q"] = "undefined"
-    message["sS"].first["s"] = "something"
-    expect( validate(message) ).to be == (
-      [["/sS/0/s", "null"]]
-    )
+      entry['s'] = 'red'
+      expect(validate(message)).to be == [['/sS/0/s', 'null']]
+    end
   end
 
   it 'catches missing component id' do

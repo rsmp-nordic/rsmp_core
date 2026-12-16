@@ -33,7 +33,7 @@
         "type" : "object",
         "properties": {
           "n" : { "description" : "Unique reference of the value", "type" : "string" },
-          "v" : { "description" : "Value", "type" : "string" }
+          "v" : { "description" : "Value defined by the SXL" }
         },
         "required" : [ "n", "v" ],
         "additionalProperties": false

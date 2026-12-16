@@ -327,7 +327,8 @@ be empty (i.e. **[]**) if no return values are defined.
    ======= ========== ===========
 
 The following table describes the content for each return value which is
-defined by the signal exchange list (SXL).
+defined by the signal exchange list (SXL). The value ``v`` can be any JSON
+type permitted by the SXL for that name.
 
 .. tabularcolumns:: |\Yl{0.20}|\Yl{0.65}|
 
@@ -933,6 +934,9 @@ Return values ("sS") are always sent but can be empty if no return values exist.
    s               Value from equipment
    =============   =================================
 
+In StatusResponse and StatusUpdate, when ``q`` is ``recent`` or ``old``, the
+value ``s`` can be any JSON type permitted by the SXL for that status code
+and name. When ``q`` is ``unknown`` or ``undefined``, ``s`` must be ``null``.
 
 The following table describes additional variable content of the message.
 

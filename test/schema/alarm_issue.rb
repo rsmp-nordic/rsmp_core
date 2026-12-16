@@ -290,10 +290,14 @@ describe 'Alarm Issue' do
     )
   end
 
-  it 'catches bad alarm return value' do
-    message["rvs"].first['v'] = 3
-    expect( validate(message) ).to be == (
-      [["/rvs/0/v", "string"]]
-    )
+  it 'accepts SXL-defined JSON values in alarm reports' do
+    [['Issue', 'notSuspended'], ['Suspend', 'Suspended'], ['Suspend', 'notSuspended']].each do |specialization, status|
+      message['aSp'] = specialization
+      message['sS'] = status
+      [nil, false, 3, 0.5, 'red', ['red', 'green'], { 'colors' => [] }].each do |value|
+        message['rvs'].first['v'] = value
+        expect(validate(message)).to be_nil
+      end
+    end
   end
 end
